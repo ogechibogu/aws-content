@@ -9,10 +9,10 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "terraform-shared-statefiles"
-    key            = "spacelift-experiment/aws-content/terraform.tfstate"
-    region         = "us-east-1"
-    encrypt        = true
+    bucket  = "terraform-shared-statefiles"
+    key     = "spacelift-experiment/aws-content/terraform.tfstate"
+    region  = "us-east-1"
+    encrypt = true
   }
 }
 
@@ -36,10 +36,10 @@ resource "aws_s3_bucket" "this" {
   bucket = local.name
 
   tags = {
-    Name        = local.name
-    Site        = var.site
-    Pod         = var.pod_num
-    tag1        = "value1"
-    tag2        = "value2"
+    Name = local.name
+    Site = var.site
+    Pod  = var.pod_num
+    tag1 = "value1"
+    tag2 = "value2"
   }
 }
