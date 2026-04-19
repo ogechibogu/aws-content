@@ -7,13 +7,6 @@ terraform {
       version = "~> 5.0"
     }
   }
-
-  backend "s3" {
-    bucket  = "terraform-shared-statefiles"
-    key     = "spacelift-experiment/aws-content/terraform.tfstate"
-    region  = "eu-west-2"
-    encrypt = true
-  }
 }
 
 provider "aws" {
