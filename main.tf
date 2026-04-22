@@ -20,7 +20,10 @@ locals {
 variable "env" {}
 variable "site" {}
 variable "pod_num" {}
-variable "cust_tag" {default = "defaultvalue"} 
+variable "cust_tag" {
+  type = map(any)
+  default = {}
+} 
 
 resource "random_id" "this" {
   byte_length = 8
@@ -29,12 +32,9 @@ resource "random_id" "this" {
 resource "aws_s3_bucket" "this" {
   bucket = local.name
 
-  tags = {
+  tags = merge({
     Name = local.name
     Site = var.site
     Pod  = var.pod_num
-    custom_tag = var.cust_tag
-    tag1 = "value1"
-    tag2 = "value2"
-  }
+  }, var.cust_tag)
 }
